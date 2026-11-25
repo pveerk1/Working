@@ -1,0 +1,38 @@
+cat << 'EOF' > mock_smtp_server.py
+import socket
+import threading
+
+def handle_client(conn):
+    try:
+        conn.sendall(b"220 localhost ESMTP MockServer Ready\r\n")
+        while True:
+            data = conn.recv(1024)
+            if not data:
+                break
+            cmd = data.decode("utf-8", errors="ignore")
+            if cmd.startswith("QUIT"):
+                conn.sendall(b"221 2.0.0 Bye\r\n")
+                break
+            elif cmd.startswith("DATA"):
+                conn.sendall(b"354 End data with <CR><LF>.<CR><LF>\r\n")
+            elif "\r\n.\r\n" in cmd or "\n.\n" in cmd:
+                conn.sendall(b"250 2.0.0 Ok: queued\r\n")
+            else:
+                conn.sendall(b"250 Ok\r\n")
+    finally:
+        conn.close()
+
+def run_server():
+    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    server.bind(("127.0.0.1", 1025))
+    server.listen(5)
+    print("[MOCK SMTP] Listening on 127.0.0.1:1025...")
+    while True:
+        conn, _ = server.accept()
+        threading.Thread(target=handle_client, args=(conn,), daemon=True).start()
+
+if __name__ == "__main__":
+    run_server()
+EOF
+python3 mock_smtp_server.py &
