@@ -1,4 +1,4 @@
-cat << 'EOF' > incident_email.py
+
 import smtplib
 from email.message import EmailMessage
 from datetime import datetime
@@ -56,4 +56,4 @@ for host, port in targets:
 
 if not sent:
     print("Email failed: could not connect to local or lab SMTP listener.")
-EOF
+
