@@ -1,29 +1,48 @@
+import smtplib
+from email.message import EmailMessage
 from datetime import datetime
+
+message = EmailMessage()
+
+message["Subject"] = "RESOLVED: DNS Service Issue and Device Compromise—All Issues Remediated"
+message["From"] = "network-monitor@d522.wgu.internal"
+message["To"] = "stakeholders@d522.wgu.internal"
 
 timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-print("Subject: RESOLVED: DNS Service Issue and Device Compromise—All Issues Remediated")
-print()
+message.set_content(f"""
+Dear Stakeholders,
 
-print("Dear Stakeholders,")
-print()
+This is an automated notification to inform you that the DNS service issue and all related device compromises have been successfully resolved.
 
-print("This is an automated notification to inform you that the DNS service issue and all related device compromises have been successfully resolved.")
-print()
+Affected Devices:
 
-print("Affected Devices:")
-print("PC2 - 192.168.20.101")
-print("PC3 - 192.168.30.101")
-print("SVR1 - 192.168.20.210")
-print("SVR2 - 192.168.30.210")
-print()
+PC2
+IP Address: 192.168.20.101
 
-print("DNS Configuration Restored:")
-print("Primary DNS: 10.10.10.10")
-print("Secondary DNS: 10.10.10.20")
-print()
+PC3
+IP Address: 192.168.30.101
 
-print(f"Resolution Time: {timestamp}")
-print()
-print("Best regards,")
-print("Network Monitoring System")
+SVR1
+IP Address: 192.168.20.210
+
+SVR2
+IP Address: 192.168.30.210
+
+DNS Configuration Restored:
+
+Primary DNS Server: 10.10.10.10
+Secondary DNS Server: 10.10.10.20
+
+Resolution Timestamp:
+{timestamp}
+
+Best regards,
+Network Monitoring System
+""")
+
+smtp = smtplib.SMTP("smtp.d522.wgu.internal", 1025)
+smtp.send_message(message)
+smtp.quit()
+
+print("Resolution email sent successfully.")

@@ -16,18 +16,22 @@ This is an automated alert to inform you that the following devices have been id
 
 Device Name: PC2
 IP Address: 192.168.20.101
+service: DNS
 Last Checked: {timestamp}
 
 Device Name: PC3
 IP Address: 192.168.30.101
+service: DNS
 Last Checked: {timestamp}
 
 Device Name: SVR1
 IP Address: 192.168.20.210
+service: DNS
 Last Checked: {timestamp}
 
 Device Name: SVR2
 IP Address: 192.168.30.210
+service: DNS
 Last Checked: {timestamp}
 
 Immediate investigation and remediation are recommended to prevent further impact.

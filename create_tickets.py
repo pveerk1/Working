@@ -9,14 +9,12 @@ devices = [
 
 for device, ip in devices:
 
-    ticket = {
-        "device": device,
-        "ip_address": ip,
-        "issue": "Unauthorized DNS Server",
-        "dns_server": "203.0.113.10",
-        "status": "Open"
+    print(f"Creating ticket for {device}")
+
+    response = {
+        "status": "success",
+        "ticket_id": f"TKT-{device}",
+        "device": device
     }
 
-    print("Ticket Created")
-    print(json.dumps(ticket, indent=4))
-    print("-" * 40)
+    print(json.dumps(response, indent=4))
